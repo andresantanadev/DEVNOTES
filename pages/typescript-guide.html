@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript Docs | Dev Notes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section TS (Blue Theme) */
+        .ts-hero {
+            background: linear-gradient(135deg, #3178C6 0%, #235a97 100%);
+            border-bottom: 4px solid #3178C6;
+            box-shadow: 0 10px 30px rgba(49, 120, 198, 0.3);
+            position: relative; overflow: hidden; padding-top: 80px;
+        }
+        .ts-hero::before {
+            content: 'TS'; 
+            font-weight: 900;
+            position: absolute; right: -40px; bottom: -50px;
+            font-size: 20rem; opacity: 0.15; color: white; transform: rotate(-15deg);
+        }
+        .text-ts { color: #3178C6; }
+        .bg-ts-subtle { background: rgba(49, 120, 198, 0.15); }
+        
+        /* Syntax Highlight Custom */
+        .ts-type { color: #facc15; font-weight: bold; } /* Tipos: String, Number */
+        .ts-interface { color: #4ade80; } /* Interfaces */
+        .ts-err { text-decoration: underline wavy #ef4444; } /* Simulação de erro */
+    </style>
+</head>
+<body class="bg-custom-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="ts-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10">
+                    <span class="badge bg-dark border border-primary text-primary mb-2">Superset JS</span>
+                    <h1 class="display-3 fw-bold">TypeScript</h1>
+                    <p class="lead opacity-75">JavaScript com superpoderes. Adicione tipagem estática e evite 90% dos bugs comuns.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5" style="max-width: 1000px;">
+        
+        <section class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-ts-subtle text-ts me-3 rounded-circle"><i class="fa-solid fa-shield-halved fa-lg"></i></span>
+                <h2 class="text-white fw-bold mb-0">Por que usar?</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3 opacity-75">
+                        <h6 class="text-secondary border-bottom border-secondary pb-2">JavaScript (Perigoso)</h6>
+                        <div class="code-box m-0 mt-3">
+<pre><code>function soma(a, b) {
+  return a + b;
+}
+
+<span class="text-secondary">// Isso roda, mas dá erro lógico:</span>
+<span class="text-muted">// Resultado: "105" (Texto)</span>
+soma("10", 5); </code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3 border-start border-4 border-primary">
+                        <h6 class="text-ts border-bottom border-secondary pb-2">TypeScript (Seguro)</h6>
+                        <div class="code-box m-0 mt-3">
+<pre><code>function soma(a<span class="ts-type">: number</span>, b<span class="ts-type">: number</span>) {
+  return a + b;
+}
+
+<span class="text-secondary">// O editor avisa o erro ANTES de rodar:</span>
+soma(<span class="ts-err">"10"</span>, 5); 
+<span class="text-danger small">// Erro: Argumento 'string' não é 'number'</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h4 class="text-white mb-3">Interfaces (O Molde)</h4>
+            <p class="text-gray-300">Defina a forma que seus objetos devem ter.</p>
+            
+            <div class="code-box m-0 shadow-sm">
+<pre><code><span class="text-info">interface</span> <span class="ts-interface">Usuario</span> {
+  id: <span class="ts-type">number</span>;
+  nome: <span class="ts-type">string</span>;
+  isAdmin?: <span class="ts-type">boolean</span>; <span class="text-secondary">// ? = Opcional</span>
+}
+
+<span class="text-info">const</span> admin: <span class="ts-interface">Usuario</span> = {
+  id: 1,
+  nome: "Carlos",
+  isAdmin: true
+};</code></pre>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

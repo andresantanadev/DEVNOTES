@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Tailwind (Sky Blue Theme) */
+        .tw-hero {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); /* Sky 500 to 600 */
+            border-bottom: 4px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Grid decorativo no fundo (Marca registrada do Tailwind) */
+        .tw-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.15;
+        }
+
+        /* Icone de vento/ondas */
+        .tw-icon-bg {
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            font-size: 20rem;
+            opacity: 0.15;
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-tw { color: #38bdf8; } 
+        .bg-tw-subtle { background: rgba(56, 189, 248, 0.15); }
+        
+        /* Simulação de Classes no Código */
+        .cls-prop { color: #38bdf8; } /* Classes como text-center */
+        .cls-val { color: #a5b4fc; }  /* Valores numéricos simulados */
+        
+        /* Card de Preview Customizado */
+        .preview-card {
+            background-color: #1e293b; /* Slate 800 */
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+ <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="tw-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Utility-First CSS</span>
+                        <h1 class="display-3 fw-bold">Tailwind CSS</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Construa designs modernos rapidamente sem sair do seu HTML. Esqueça arquivos CSS gigantescos.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-solid fa-wind tw-icon-bg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="concept" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-tw-subtle text-tw me-3 rounded-circle">
+                    <i class="fa-solid fa-layer-group fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Utility-First</h2>
+            </div>
+            
+            <p class="text-gray-300 mb-4">Em vez de criar uma classe <code>.botao-chat</code> e estilizar no CSS, você aplica classes pequenas que fazem uma única coisa.</p>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3 opacity-75">
+                        <h6 class="text-secondary border-bottom border-secondary pb-2">Jeito Tradicional (CSS)</h6>
+                        <div class="code-box m-0 mt-3">
+<pre><code><span class="text-muted">/* style.css */</span>
+.card-aviso {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3 border-start border-4 border-info">
+                        <h6 class="text-tw border-bottom border-secondary pb-2">Jeito Tailwind</h6>
+                        <div class="code-box m-0 mt-3">
+<pre><code><span class="text-muted">&lt;!-- No HTML direto --&gt;</span>
+&lt;div class="<span class="cls-prop">bg-white rounded-lg p-4 shadow-md</span>"&gt;
+  Conteúdo...
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="setup" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-tw-subtle text-tw me-3 rounded-circle">
+                    <i class="fa-solid fa-download fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Instalação Rápida</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <p class="text-gray-300">Para testar e aprender (não use em produção), basta colocar o script no Head.</p>
+                <div class="code-box m-0 shadow-sm">
+                    <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">index.html (dentro do &lt;head&gt;)</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+<pre><code>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="cheatsheet" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-tw-subtle text-tw me-3 rounded-circle">
+                    <i class="fa-solid fa-list-check fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Classes Comuns</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white mb-3">Cores (Texto e Fundo)</h5>
+                        <ul class="list-unstyled text-gray-300">
+                            <li class="mb-2"><code class="text-tw">bg-blue-500</code> : Fundo Azul médio.</li>
+                            <li class="mb-2"><code class="text-tw">text-red-600</code> : Texto Vermelho escuro.</li>
+                            <li class="mb-2"><code class="text-tw">bg-opacity-50</code> : 50% de opacidade.</li>
+                            <li class="small text-muted mt-2">A escala vai de 50 (claro) a 950 (escuro).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white mb-3">Espaçamento (Margin/Padding)</h5>
+                        <ul class="list-unstyled text-gray-300">
+                            <li class="mb-2"><code class="text-tw">p-4</code> : Padding de 1rem (todos os lados).</li>
+                            <li class="mb-2"><code class="text-tw">mx-auto</code> : Margin horizontal automática (centraliza).</li>
+                            <li class="mb-2"><code class="text-tw">mt-2</code> : Margin Top pequena.</li>
+                            <li class="small text-muted mt-2">1 unidade = 0.25rem (4px). Logo, p-4 = 16px.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-12">
+                     <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white mb-3">Layout (Flexbox)</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-sm table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-tw font-monospace">flex</td>
+                                        <td>Ativa o display: flex</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-tw font-monospace">justify-center</td>
+                                        <td>Alinha horizontalmente ao centro</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-tw font-monospace">items-center</td>
+                                        <td>Alinha verticalmente ao centro</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-tw font-monospace">gap-4</td>
+                                        <td>Espaço entre itens</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-tw-subtle text-tw me-3 rounded-circle">
+                    <i class="fa-solid fa-wand-magic-sparkles fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Na Prática</h2>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="code-box m-0 shadow-sm h-100">
+                        <div class="code-header"><span class="text-muted small">Card Component</span></div>
+<pre><code>&lt;div class="<span class="cls-prop">bg-slate-800 p-6 rounded-xl shadow-lg flex items-center gap-4</span>"&gt;
+  
+  &lt;div class="<span class="cls-prop">h-12 w-12 rounded-full bg-sky-500 flex items-center justify-center</span>"&gt;
+    &lt;i class="fa-solid fa-bell text-white"&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  
+  &lt;div&gt;
+    &lt;h4 class="<span class="cls-prop">text-white font-bold text-xl</span>"&gt;Notificação&lt;/h4&gt;
+    &lt;p class="<span class="cls-prop">text-slate-400</span>"&gt;Você recebeu uma mensagem!&lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5 mt-3 mt-lg-0">
+                    <p class="text-secondary small mb-2">Resultado Visual:</p>
+                    <div style="background-color: #1e293b; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 1rem;">
+                        <div style="height: 3rem; width: 3rem; border-radius: 9999px; background-color: #0ea5e9; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-bell text-white"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: white; font-weight: 700; font-size: 1.25rem; margin: 0; line-height: 1.2;">Notificação</h4>
+                            <p style="color: #94a3b8; margin: 0; font-size: 1rem;">Você recebeu uma mensagem!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="states" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-tw-subtle text-tw me-3 rounded-circle">
+                    <i class="fa-solid fa-mobile-screen fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Responsivo & Hover</h2>
+            </div>
+            
+            <div class="alert alert-info-custom mb-4" style="border-left-color: #38bdf8;">
+                <i class="fa-solid fa-bolt me-2 text-tw"></i> A mágica acontece com os prefixos. Basta adicionar <code>hover:</code> ou <code>md:</code> antes da classe.
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h6 class="text-white mb-2">Hover (Passar o mouse)</h6>
+                        <p class="small text-secondary">Muda a cor de fundo ao passar o mouse.</p>
+                        <code class="d-block bg-dark p-2 rounded text-tw mb-2">bg-blue-500 hover:bg-blue-700</code>
+                        
+                        <button class="btn text-white fw-bold mt-2" style="background-color: #3b82f6; transition: 0.2s;" onmouseover="this.style.backgroundColor='#1d4ed8'" onmouseout="this.style.backgroundColor='#3b82f6'">
+                            Teste o Hover
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h6 class="text-white mb-2">Responsivo (Breakpoints)</h6>
+                        <p class="small text-secondary">No celular é azul, no PC (md) fica verde.</p>
+                        <code class="d-block bg-dark p-2 rounded text-tw mb-2">bg-blue-500 md:bg-green-500</code>
+                        
+                        <div class="mt-2 p-2 text-center rounded text-white fw-bold d-md-none" style="background-color: #3b82f6;">Sou Azul (Mobile)</div>
+                        <div class="mt-2 p-2 text-center rounded text-white fw-bold d-none d-md-block" style="background-color: #22c55e;">Sou Verde (Desktop)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

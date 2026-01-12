@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS3 Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Azul (CSS Theme) */
+        .css-hero {
+            background: linear-gradient(135deg, #264de4 0%, #2965f1 100%); /* Azul CSS */
+            border-bottom: 4px solid #1c39bb;
+            box-shadow: 0 10px 30px rgba(41, 101, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Fundo decorativo */
+        .css-hero::before {
+            content: '{ }';
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            font-size: 20rem;
+            opacity: 0.1;
+            font-weight: bold;
+            color: white;
+            transform: rotate(-15deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas do CSS para esta página */
+        .text-css-blue { color: #2965f1; }
+        .bg-css-subtle { background: rgba(41, 101, 241, 0.15); }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="css-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Style Reference</span>
+                        <h1 class="display-3 fw-bold">CSS3 Master Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Cascading Style Sheets. Domine seletores, Flexbox, Grid e animações para criar interfaces modernas.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-css3-alt fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="selectors" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-css-subtle text-css-blue me-3 rounded-circle">
+                    <i class="fa-solid fa-crosshairs fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Seletores Básicos</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%" class="text-secondary text-uppercase small">Seletor</th>
+                                <th class="text-secondary text-uppercase small">Descrição</th>
+                                <th style="width: 30%" class="text-secondary text-uppercase small">Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="text-css-blue fw-bold">*</code></td>
+                                <td>Seleciona <strong>todos</strong> os elementos (Reset).</td>
+                                <td><code>* { margin: 0; }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-css-blue fw-bold">.class</code></td>
+                                <td>Seleciona por <strong>Classe</strong> (Pode repetir).</td>
+                                <td><code>.botao { color: red; }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-css-blue fw-bold">#id</code></td>
+                                <td>Seleciona por <strong>ID</strong> (Único na página).</td>
+                                <td><code>#header { height: 50px; }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-css-blue fw-bold">element</code></td>
+                                <td>Seleciona pela <strong>Tag</strong> HTML.</td>
+                                <td><code>p { font-size: 16px; }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-css-blue fw-bold">:hover</code></td>
+                                <td>Estado: quando o mouse passa por cima.</td>
+                                <td><code>a:hover { color: blue; }</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="boxmodel" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-css-subtle text-css-blue me-3 rounded-circle">
+                    <i class="fa-solid fa-box-open fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Box Model (Espaçamento)</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-7">
+                    <div class="card card-tech border-0 h-100 p-4">
+                        <p class="text-gray-300">Tudo no CSS é uma caixa. Entender isso é fundamental para posicionar elementos.</p>
+                        <ul class="list-unstyled mt-2">
+                            <li class="mb-3">
+                                <strong class="text-warning">Margin:</strong> Espaço <em>externo</em> (fora da borda). Afasta os elementos vizinhos.
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-info">Border:</strong> A borda do elemento.
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-success">Padding:</strong> Espaço <em>interno</em> (dentro da borda). Afasta o conteúdo da borda.
+                            </li>
+                            <li>
+                                <strong class="text-white">Content:</strong> O conteúdo real (texto, imagem).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="code-box h-100 m-0 shadow-sm d-flex flex-column">
+                        <div class="code-header"><span class="text-muted small">style.css</span></div>
+                        <pre class="flex-grow-1"><code>.caixa {
+  width: 200px;
+  padding: 20px; /* Dentro */
+  border: 1px solid white;
+  margin: 10px;  /* Fora */
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="flexbox" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-css-subtle text-css-blue me-3 rounded-circle">
+                    <i class="fa-brands fa-delicious fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Flexbox</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4">
+                <i class="fa-solid fa-lightbulb me-3 fa-lg"></i>
+                <div>
+                    Use <code>display: flex;</code> no elemento Pai para controlar o alinhamento dos Filhos.
+                </div>
+            </div>
+
+            <div class="card card-tech border-0 p-3 mb-4">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <thead>
+                        <tr><th class="text-secondary small">Propriedade</th><th class="text-secondary small">O que faz</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="text-css-blue fw-bold">justify-content</code></td>
+                            <td>Alinha na horizontal (ex: <code>center</code>, <code>space-between</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-css-blue fw-bold">align-items</code></td>
+                            <td>Alinha na vertical (ex: <code>center</code>, <code>stretch</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-css-blue fw-bold">flex-direction</code></td>
+                            <td>Direção dos itens: <code>row</code> (linha) ou <code>column</code> (coluna).</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-css-blue fw-bold">flex-wrap</code></td>
+                            <td>Se os itens devem quebrar de linha (<code>wrap</code>).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="code-box shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center code-header">
+                    <span class="text-muted small"><i class="fa-brands fa-css3 me-2"></i>centralizar.css</span>
+                    <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code>/* O jeito clássico de centralizar TUDO */
+.container-pai {
+    display: flex;
+    justify-content: center; /* Centro Horizontal */
+    align-items: center;     /* Centro Vertical */
+    height: 100vh;           /* Altura total da tela */
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="colors" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-css-subtle text-css-blue me-3 rounded-circle">
+                    <i class="fa-solid fa-palette fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Cores & Tipografia</h2>
+            </div>
+
+            <div class="row g-4">
+                 <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Unidades de Medida</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-css-blue fw-bold">px</code> : Pixels (Fixo). Ex: <code>16px</code>.</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">%</code> : Porcentagem (Relativo ao pai).</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">rem</code> : Relativo à raiz (melhor para responsividade).</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">vh / vw</code> : Viewport Height/Width (Tamanho da tela).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Principais Propriedades</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-css-blue fw-bold">color</code> : Cor do texto.</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">background-color</code> : Cor de fundo.</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">font-family</code> : Tipo da fonte (Arial, Roboto...).</li>
+                            <li class="mb-2"><code class="text-css-blue fw-bold">font-weight</code> : Peso (bold, 400, 700).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

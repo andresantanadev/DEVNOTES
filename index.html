@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Notes | Central de Conhecimento</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section d-flex align-items-center text-center">
+        <div class="container position-relative z-1">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold text-white mb-3 text-glow">
+                        Documente. Codifique. <span class="text-gradient">Evolua.</span>
+                    </h1>
+                    <p class="lead text-gray-300 mb-5">
+                        Sua biblioteca pessoal de códigos. Acesse rapidamente documentações, snippets e conceitos de todo o ecossistema Fullstack.
+                    </p>
+                    <a href="#tecnologias" class="btn btn-primary btn-lg px-5 rounded-pill shadow-neon">
+                        Explorar Biblioteca <i class="fa-solid fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-overlay"></div>
+    </header>
+
+    <section id="tecnologias" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold text-white">Stack Completa</h2>
+                    <p class="text-secondary">Todos os seus guias em um só lugar.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger mb-3"><i class="fa-brands fa-html5 fa-2x"></i></div>
+                            <h4 class="card-title text-white">HTML5</h4>
+                            <p class="card-text text-secondary">Semântica e estrutura web.</p>
+                            <a href="pages/html-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3"><i class="fa-brands fa-css3-alt fa-2x"></i></div>
+                            <h4 class="card-title text-white">CSS3</h4>
+                            <p class="card-text text-secondary">Layouts, Flexbox e Grid.</p>
+                            <a href="pages/css-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning mb-3"><i class="fa-brands fa-js fa-2x"></i></div>
+                            <h4 class="card-title text-white">JavaScript</h4>
+                            <p class="card-text text-secondary">Lógica, DOM e ES6+.</p>
+                            <a href="pages/js-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-info mb-3"><i class="fa-solid fa-shield-halved fa-2x"></i></div>
+                            <h4 class="card-title text-white">TypeScript</h4>
+                            <p class="card-text text-secondary">JavaScript com tipagem segura.</p>
+                            <a href="pages/typescript-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-purple-subtle text-purple mb-3"><i class="fa-brands fa-bootstrap fa-2x"></i></div>
+                            <h4 class="card-title text-white">Bootstrap</h4>
+                            <p class="card-text text-secondary">Componentes rápidos.</p>
+                            <a href="pages/bootstrap-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-info bg-opacity-10 text-info mb-3"><i class="fa-solid fa-wind fa-2x"></i></div>
+                            <h4 class="card-title text-white">Tailwind</h4>
+                            <p class="card-text text-secondary">Estilização utility-first.</p>
+                            <a href="pages/tailwind-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-info bg-opacity-10 text-info mb-3"><i class="fa-brands fa-react fa-2x"></i></div>
+                            <h4 class="card-title text-white">React</h4>
+                            <p class="card-text text-secondary">Interfaces reativas e Hooks.</p>
+                            <a href="pages/react-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-light bg-opacity-10 text-white mb-3"><i class="fa-solid fa-n fa-2x"></i></div>
+                            <h4 class="card-title text-white">Next.js</h4>
+                            <p class="card-text text-secondary">React Fullstack e SSR.</p>
+                            <a href="pages/nextjs-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-success bg-opacity-10 text-success mb-3"><i class="fa-brands fa-vuejs fa-2x"></i></div>
+                            <h4 class="card-title text-white">Vue.js</h4>
+                            <p class="card-text text-secondary">Framework progressivo.</p>
+                            <a href="pages/vue-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger mb-3"><i class="fa-brands fa-angular fa-2x"></i></div>
+                            <h4 class="card-title text-white">Angular</h4>
+                            <p class="card-text text-secondary">Plataforma robusta Google.</p>
+                            <a href="pages/angular-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-25 text-info mb-3"><i class="fa-solid fa-mobile-screen fa-2x"></i></div>
+                            <h4 class="card-title text-white">React Native</h4>
+                            <p class="card-text text-secondary">Apps iOS e Android.</p>
+                            <a href="pages/react-native-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-success bg-opacity-10 text-success mb-3"><i class="fa-brands fa-node fa-2x"></i></div>
+                            <h4 class="card-title text-white">Node.js</h4>
+                            <p class="card-text text-secondary">JavaScript no servidor.</p>
+                            <a href="pages/node-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-warning mb-3"><i class="fa-brands fa-python fa-2x"></i></div>
+                            <h4 class="card-title text-white">Python</h4>
+                            <p class="card-text text-secondary">Dados, IA e Backend.</p>
+                            <a href="pages/python-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3"><i class="fa-brands fa-php fa-2x"></i></div>
+                            <h4 class="card-title text-white">PHP</h4>
+                            <p class="card-text text-secondary">Scripting web robusto.</p>
+                            <a href="pages/php-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger mb-3"><i class="fa-brands fa-laravel fa-2x"></i></div>
+                            <h4 class="card-title text-white">Laravel</h4>
+                            <p class="card-text text-secondary">Framework PHP elegante.</p>
+                            <a href="pages/laravel-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning mb-3"><i class="fa-solid fa-database fa-2x"></i></div>
+                            <h4 class="card-title text-white">SQL</h4>
+                            <p class="card-text text-secondary">Banco de dados relacional.</p>
+                            <a href="pages/sql-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3"><i class="fa-brands fa-docker fa-2x"></i></div>
+                            <h4 class="card-title text-white">Docker</h4>
+                            <p class="card-text text-secondary">Containers e deploy.</p>
+                            <a href="pages/docker-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-tech border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-light bg-opacity-10 text-white mb-3"><i class="fa-solid fa-bell fa-2x"></i></div>
+                            <h4 class="card-title text-white">SweetAlert2</h4>
+                            <p class="card-text text-secondary">Alertas e modais.</p>
+                            <a href="pages/sweetalert-guide.html" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-darker py-4 text-center border-top border-secondary mt-5">
+        <div class="container">
+            <p class="text-secondary mb-0">&copy; 2026 Dev Notes. Build with <i class="fa-solid fa-heart text-danger"></i> & Code.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

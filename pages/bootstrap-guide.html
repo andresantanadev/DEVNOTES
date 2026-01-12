@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Roxa (Bootstrap Theme) */
+        .bs-hero {
+            background: linear-gradient(135deg, #7952b3 0%, #563d7c 100%);
+            border-bottom: 4px solid #4c366e;
+            box-shadow: 0 10px 30px rgba(121, 82, 179, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Logo B decorativo ao fundo */
+        .bs-hero::before {
+            content: 'B';
+            position: absolute;
+            right: -10px;
+            bottom: -60px;
+            font-size: 25rem;
+            opacity: 0.1;
+            font-weight: 900;
+            color: white;
+            transform: rotate(10deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-bs-purple { color: #a57cc5; } 
+        .bg-bs-subtle { background: rgba(121, 82, 179, 0.2); }
+        
+        /* Exemplo visual de Grid */
+        .grid-example-col {
+            background-color: rgba(121, 82, 179, 0.15);
+            border: 1px solid rgba(121, 82, 179, 0.3);
+            padding: 10px;
+            text-align: center;
+            color: #d1b8e6;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bs-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Framework UI</span>
+                        <h1 class="display-3 fw-bold">Bootstrap 5 Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Crie sites responsivos rápidos. Grid system, componentes pré-prontos e utilitários poderosos.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-bootstrap fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="setup" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-bs-subtle text-bs-purple me-3 rounded-circle">
+                    <i class="fa-solid fa-download fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Instalação Rápida (CDN)</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <p class="text-gray-300">Copie e cole no <code>&lt;head&gt;</code> (CSS) e antes de fechar o <code>&lt;body&gt;</code> (JS).</p>
+                <div class="code-box m-0 shadow-sm">
+                    <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">index.html</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+<pre><code>&lt;!-- CSS --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;!-- JS Bundle --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="grid" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-bs-subtle text-bs-purple me-3 rounded-circle">
+                    <i class="fa-solid fa-border-all fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Grid System (12 Colunas)</h2>
+            </div>
+            
+            <div class="alert alert-info-custom mb-4">
+                <i class="fa-solid fa-circle-info me-2"></i> Estrutura: <strong>Container > Row > Col</strong>. A soma das colunas deve dar <strong>12</strong>.
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-12"><div class="grid-example-col">.col-12 (Toda a largura)</div></div>
+                <div class="col-6"><div class="grid-example-col">.col-6 (Metade)</div></div>
+                <div class="col-6"><div class="grid-example-col">.col-6 (Metade)</div></div>
+                <div class="col-4"><div class="grid-example-col">.col-4</div></div>
+                <div class="col-4"><div class="grid-example-col">.col-4</div></div>
+                <div class="col-4"><div class="grid-example-col">.col-4</div></div>
+            </div>
+
+            <div class="code-box shadow-sm">
+                 <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">grid.html</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Esquerda (50%)&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Direita (50%)&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="components" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-bs-subtle text-bs-purple me-3 rounded-circle">
+                    <i class="fa-solid fa-palette fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Cores & Botões</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-4 mb-3">
+                <h5 class="text-white mb-3">Botões Sólidos</h5>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button class="btn btn-primary">Primary</button>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <button class="btn btn-success">Success</button>
+                    <button class="btn btn-danger">Danger</button>
+                    <button class="btn btn-warning">Warning</button>
+                    <button class="btn btn-info">Info</button>
+                    <button class="btn btn-dark">Dark</button>
+                </div>
+
+                <h5 class="text-white mb-3">Botões Outline (Borda)</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-outline-primary">Primary</button>
+                    <button class="btn btn-outline-success">Success</button>
+                    <button class="btn btn-outline-danger">Danger</button>
+                    <button class="btn btn-outline-light">Light</button>
+                </div>
+            </div>
+             <div class="code-box shadow-sm">
+                 <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">botoes.html</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code>&lt;button class="btn btn-primary"&gt;Salvar&lt;/button&gt;
+&lt;button class="btn btn-outline-danger"&gt;Cancelar&lt;/button&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="utilities" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-bs-subtle text-bs-purple me-3 rounded-circle">
+                    <i class="fa-solid fa-toolbox fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Utilitários Mágicos</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Espaçamento (0 a 5)</h5>
+                        <p class="text-secondary small">Estrutura: <code>{propriedade}{lado}-{tamanho}</code></p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-bs-purple">m-3</code> : Margin (todos os lados).</li>
+                            <li class="mb-2"><code class="text-bs-purple">mt-5</code> : Margin Top.</li>
+                            <li class="mb-2"><code class="text-bs-purple">p-2</code> : Padding.</li>
+                            <li class="mb-2"><code class="text-bs-purple">px-4</code> : Padding eixo X (dir/esq).</li>
+                            <li class="mb-2"><code class="text-bs-purple">gap-2</code> : Espaço entre itens Flex.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Texto & Display</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-bs-purple">text-center</code> : Centralizar texto.</li>
+                            <li class="mb-2"><code class="text-bs-purple">fw-bold</code> : Negrito (Font Weight).</li>
+                            <li class="mb-2"><code class="text-bs-purple">d-flex</code> : Display Flexbox.</li>
+                            <li class="mb-2"><code class="text-bs-purple">d-none</code> : Esconder elemento.</li>
+                            <li class="mb-2"><code class="text-bs-purple">w-100</code> : Width 100%.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

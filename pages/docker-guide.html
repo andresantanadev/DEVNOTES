@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Docker (Ocean Blue Theme) */
+        .docker-hero {
+            background: linear-gradient(135deg, #086dd7 0%, #042e5d 100%);
+            border-bottom: 4px solid #2496ed;
+            box-shadow: 0 10px 30px rgba(36, 150, 237, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Containers flutuando no fundo */
+        .docker-hero::before {
+            content: '\f49e'; /* Icone Docker/Whale FontAwesome */
+            font-family: "Font Awesome 6 Brands";
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 20rem;
+            opacity: 0.15;
+            color: white;
+            animation: float-whale 6s ease-in-out infinite;
+        }
+
+        @keyframes float-whale {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-docker { color: #2496ed; } 
+        .bg-docker-subtle { background: rgba(36, 150, 237, 0.15); }
+        .border-docker { border-color: #2496ed !important; }
+
+        /* Terminal Style */
+        .term-cmd { color: #a5d6ff; }
+        .term-comment { color: #6a737d; font-style: italic; }
+        
+        /* Dockerfile Syntax */
+        .df-instruction { color: #f0883e; font-weight: bold; } /* FROM, RUN */
+        .df-arg { color: #9ecbff; }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="docker-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Containerization</span>
+                        <h1 class="display-3 fw-bold">Docker Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Build, Ship, and Run. Empacote sua aplicação e rode-a em qualquer lugar, exatamente como na sua máquina.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-solid fa-box-open fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="concepts" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-docker-subtle text-docker me-3 rounded-circle">
+                    <i class="fa-solid fa-shapes fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Imagem vs. Container</h2>
+            </div>
+            
+            <p class="text-gray-300 mb-4">Esta é a distinção mais importante para entender Docker.</p>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-4 text-center">
+                        <div class="mb-3 text-secondary">
+                            <i class="fa-solid fa-file-code fa-3x"></i>
+                        </div>
+                        <h5 class="text-white">Image (Imagem)</h5>
+                        <p class="text-secondary small">É o "Molde" ou a "Receita". Ela é somente leitura. Você constrói uma imagem baseada no seu código.</p>
+                        <span class="badge bg-secondary">Blueprint</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-docker h-100 p-4 text-center">
+                        <div class="mb-3 text-docker">
+                            <i class="fa-solid fa-box fa-3x"></i>
+                        </div>
+                        <h5 class="text-white">Container</h5>
+                        <p class="text-secondary small">É o "Bolo" pronto. É a instância rodando daquela imagem. Você pode ter vários containers da mesma imagem.</p>
+                        <span class="badge bg-primary">Executável</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="commands" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-docker-subtle text-docker me-3 rounded-circle">
+                    <i class="fa-solid fa-terminal fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Cheat Sheet</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle font-monospace small">
+                        <thead>
+                            <tr>
+                                <th class="text-secondary">Ação</th>
+                                <th class="text-docker">Comando</th>
+                                <th class="text-secondary">Explicação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Baixar</td>
+                                <td class="term-cmd">docker pull node</td>
+                                <td>Baixa a imagem do Node.js oficial.</td>
+                            </tr>
+                            <tr>
+                                <td>Rodar</td>
+                                <td class="term-cmd">docker run -d -p 80:80 nginx</td>
+                                <td>Roda Nginx na porta 80 (-d = background).</td>
+                            </tr>
+                            <tr>
+                                <td>Listar</td>
+                                <td class="term-cmd">docker ps</td>
+                                <td>Mostra containers rodando agora.</td>
+                            </tr>
+                            <tr>
+                                <td>Parar</td>
+                                <td class="term-cmd">docker stop [ID]</td>
+                                <td>Para um container específico.</td>
+                            </tr>
+                            <tr>
+                                <td>Construir</td>
+                                <td class="term-cmd">docker build -t meu-app .</td>
+                                <td>Cria uma imagem a partir do Dockerfile local.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="dockerfile" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-docker-subtle text-docker me-3 rounded-circle">
+                    <i class="fa-solid fa-scroll fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">O Dockerfile</h2>
+            </div>
+            
+            <p class="text-gray-300">Este arquivo diz ao Docker como criar sua imagem. É passo a passo.</p>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="code-box h-100 m-0 shadow-sm">
+                        <div class="code-header"><span class="text-muted small">Dockerfile</span></div>
+<pre><code><span class="term-comment"># 1. Escolha a base (SO + Linguagem)</span>
+<span class="df-instruction">FROM</span> <span class="df-arg">node:18-alpine</span>
+
+<span class="term-comment"># 2. Crie a pasta de trabalho dentro do container</span>
+<span class="df-instruction">WORKDIR</span> <span class="df-arg">/app</span>
+
+<span class="term-comment"># 3. Copie os arquivos de dependências</span>
+<span class="df-instruction">COPY</span> <span class="df-arg">package.json .</span>
+
+<span class="term-comment"># 4. Instale as dependências</span>
+<span class="df-instruction">RUN</span> <span class="df-arg">npm install</span>
+
+<span class="term-comment"># 5. Copie o resto do código</span>
+<span class="df-instruction">COPY</span> <span class="df-arg">. .</span>
+
+<span class="term-comment"># 6. Exponha a porta e inicie</span>
+<span class="df-instruction">EXPOSE</span> <span class="df-arg">3000</span>
+<span class="df-instruction">CMD</span> <span class="df-arg">["npm", "start"]</span></code></pre>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card card-tech border-0 h-100 p-4">
+                        <h6 class="text-white mb-3">Dicas de Ouro</h6>
+                        <ul class="list-unstyled text-gray-400 small">
+                            <li class="mb-3"><i class="fa-solid fa-angle-right text-docker me-2"></i> <strong>FROM:</strong> Sempre tente usar versões <code>alpine</code> (ex: node:alpine) pois são imagens minúsculas e seguras.</li>
+                            <li class="mb-3"><i class="fa-solid fa-angle-right text-docker me-2"></i> <strong>Camadas:</strong> Copie o <code>package.json</code> antes do resto do código para aproveitar o cache do Docker.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compose" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-docker-subtle text-docker me-3 rounded-circle">
+                    <i class="fa-solid fa-network-wired fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Docker Compose</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4" style="border-left-color: #2496ed;">
+                <i class="fa-solid fa-cubes-stacked me-3 fa-lg text-docker"></i>
+                <div>
+                    Orquestração simples. Permite rodar múltiplos containers (Ex: Seu Site + Banco de Dados) com um único comando: <code>docker-compose up</code>.
+                </div>
+            </div>
+
+            <div class="code-box m-0 shadow-sm">
+                <div class="code-header d-flex justify-content-between">
+                    <span class="text-muted small">docker-compose.yml</span>
+                    <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code><span class="text-docker">version:</span> <span class="text-warning">'3'</span>
+<span class="text-docker">services:</span>
+  <span class="text-info">web:</span>
+    <span class="text-docker">build:</span> .
+    <span class="text-docker">ports:</span>
+      - <span class="text-warning">"3000:3000"</span>
+    <span class="text-docker">environment:</span>
+      - <span class="text-warning">DB_HOST=db</span>
+  
+  <span class="text-info">db:</span>
+    <span class="text-docker">image:</span> mysql:5.7
+    <span class="text-docker">environment:</span>
+      - <span class="text-warning">MYSQL_ROOT_PASSWORD=secret</span></code></pre>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

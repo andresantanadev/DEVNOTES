@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section SQL (Cyan/Teal Theme) */
+        .sql-hero {
+            background: linear-gradient(135deg, #00acc1 0%, #006064 100%);
+            border-bottom: 4px solid #00838f;
+            box-shadow: 0 10px 30px rgba(0, 172, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Fundo decorativo (Database) */
+        .sql-hero::before {
+            content: '\f1c0'; /* Icone Database FontAwesome */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            bottom: -50px;
+            font-size: 20rem;
+            opacity: 0.15;
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-sql-cyan { color: #26c6da; }
+        .bg-sql-subtle { background: rgba(38, 198, 218, 0.15); }
+        .border-sql { border-color: #00acc1 !important; }
+
+        /* SQL Syntax Highlighting Fake */
+        .sql-kw { color: #f06292; font-weight: bold; } /* Keywords: SELECT, FROM */
+        .sql-str { color: #fdd835; } /* Strings: 'texto' */
+        .sql-fn { color: #4dd0e1; }  /* Funções: COUNT() */
+        
+        /* Visualização de Tabela de Banco */
+        .db-table {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #444;
+        }
+        .db-table th { background-color: #006064; color: white; border-bottom: 2px solid #00acc1; }
+        .db-table td { color: #ccc; }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../img/logo.png" alt="Logo" height="30" class="me-2">
+                <span class="fw-bold">Dev Notes</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active text-sql-cyan" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                             <li><a class="dropdown-item" href="html-guide.html">HTML5</a></li>
+                             <li><a class="dropdown-item" href="css-guide.html">CSS3</a></li>
+                             <li><a class="dropdown-item" href="js-guide.html">JavaScript</a></li>
+                             <li><a class="dropdown-item" href="angular-guide.html">Angular</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-sql-cyan fw-bold" href="#">SQL</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 content-container">
+        
+        <section id="crud" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sql-subtle text-sql-cyan me-3 rounded-circle">
+                    <i class="fa-solid fa-server fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Comandos CRUD</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3 mb-4">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th class="text-secondary small">Ação</th>
+                                <th class="text-secondary small">Comando SQL</th>
+                                <th class="text-secondary small">Exemplo Rápido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-success">Create</span></td>
+                                <td class="text-sql-cyan fw-bold">INSERT INTO</td>
+                                <td><code>INSERT INTO users (nome) VALUES ('Ana');</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-primary">Read</span></td>
+                                <td class="text-sql-cyan fw-bold">SELECT</td>
+                                <td><code>SELECT * FROM users;</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-warning text-dark">Update</span></td>
+                                <td class="text-sql-cyan fw-bold">UPDATE</td>
+                                <td><code>UPDATE users SET nome='Bia' WHERE id=1;</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger">Delete</span></td>
+                                <td class="text-sql-cyan fw-bold">DELETE</td>
+                                <td><code>DELETE FROM users WHERE id=1;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="select" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sql-subtle text-sql-cyan me-3 rounded-circle">
+                    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Consultando Dados</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-4">
+                        <p class="text-gray-300">Como filtrar e ordenar seus resultados:</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-sql-cyan">WHERE</code> : Filtro (ex: idade > 18).</li>
+                            <li class="mb-2"><code class="text-sql-cyan">ORDER BY</code> : Ordenar (ASC ou DESC).</li>
+                            <li class="mb-2"><code class="text-sql-cyan">LIMIT</code> : Limitar quantidade (ex: apenas 5).</li>
+                            <li class="mb-2"><code class="text-sql-cyan">LIKE</code> : Busca parcial (ex: comece com 'A%').</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="code-box h-100 m-0 shadow-sm d-flex flex-column">
+                        <div class="code-header d-flex justify-content-between">
+                            <span class="text-muted small">query.sql</span>
+                            <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                        </div>
+                        <pre class="flex-grow-1"><code><span class="sql-kw">SELECT</span> nome, email 
+<span class="sql-kw">FROM</span> clientes 
+<span class="sql-kw">WHERE</span> cidade = <span class="sql-str">'São Paulo'</span> 
+<span class="sql-kw">AND</span> idade > 18
+<span class="sql-kw">ORDER BY</span> nome <span class="sql-kw">ASC</span>;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="joins" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sql-subtle text-sql-cyan me-3 rounded-circle">
+                    <i class="fa-solid fa-handshake fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">JOINS (Relacionamentos)</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4">
+                <i class="fa-solid fa-diagram-project me-3 fa-lg"></i>
+                <div>
+                    Usado para unir duas tabelas baseadas em uma coluna comum (Geralmente ID).
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-sql pb-2 mb-3">INNER JOIN</h5>
+                        <p class="text-secondary small">Traz apenas o que existe nas <strong>DUAS</strong> tabelas.</p>
+                        <div class="d-flex justify-content-center py-3">
+                            <i class="fa-solid fa-circle text-secondary opacity-50 fa-3x" style="margin-right: -25px;"></i>
+                            <i class="fa-solid fa-circle text-sql-cyan fa-3x z-1"></i>
+                            <i class="fa-solid fa-circle text-secondary opacity-50 fa-3x" style="margin-left: -25px;"></i>
+                        </div>
+                        <div class="code-box m-0">
+<pre><code><span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> pedidos
+<span class="sql-kw">INNER JOIN</span> clientes 
+<span class="sql-kw">ON</span> pedidos.cliente_id = clientes.id;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-sql pb-2 mb-3">LEFT JOIN</h5>
+                        <p class="text-secondary small">Traz <strong>TUDO</strong> da esquerda, mesmo sem par na direita.</p>
+                         <div class="d-flex justify-content-center py-3">
+                            <i class="fa-solid fa-circle text-sql-cyan fa-3x z-1" style="margin-right: -25px;"></i>
+                            <i class="fa-solid fa-circle text-secondary opacity-50 fa-3x"></i>
+                        </div>
+                        <div class="code-box m-0">
+<pre><code><span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> clientes
+<span class="sql-kw">LEFT JOIN</span> pedidos 
+<span class="sql-kw">ON</span> clientes.id = pedidos.cliente_id;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="mb-5">
+            <h5 class="text-white mb-3"><i class="fa-solid fa-table me-2 text-sql-cyan"></i>Resultado Visual</h5>
+            <p class="text-gray-300 small">Como os dados ficariam no banco após um Select:</p>
+            
+            <div class="table-responsive">
+                <table class="table db-table table-dark table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>id <i class="fa-solid fa-key text-warning ms-1" style="font-size: 0.7rem"></i></th>
+                            <th>nome (VARCHAR)</th>
+                            <th>email (VARCHAR)</th>
+                            <th>admin (BOOL)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Carlos Silva</td><td>carlos@email.com</td><td><span class="text-success">TRUE</span></td></tr>
+                        <tr><td>2</td><td>Julia Pontes</td><td>ju@email.com</td><td><span class="text-danger">FALSE</span></td></tr>
+                        <tr><td>3</td><td>Marcos Dev</td><td>dev@email.com</td><td><span class="text-success">TRUE</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Native Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section React Native (Deep Blue/Mobile Theme) */
+        .rn-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 4px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Celular decorativo no fundo */
+        .rn-hero::before {
+            content: '\f3cd'; /* Icone Mobile FontAwesome */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -10px;
+            bottom: -60px;
+            font-size: 22rem;
+            opacity: 0.1;
+            color: #38bdf8;
+            transform: rotate(-15deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-rn { color: #38bdf8; } /* Um azul um pouco mais claro que o React Web */
+        .bg-rn-subtle { background: rgba(56, 189, 248, 0.15); }
+        .border-rn { border-color: #38bdf8 !important; }
+
+        /* Phone Simulator (Moldura de celular) */
+        .phone-frame {
+            background-color: #000;
+            border-radius: 30px;
+            border: 8px solid #333;
+            padding: 10px;
+            position: relative;
+            height: 100%;
+            min-height: 300px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        /* O "Notch" (Camera) do celular */
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100px; height: 20px;
+            background-color: #333;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 10;
+        }
+        .phone-screen {
+            background-color: #f2f2f2; /* Tela branca de app padrão */
+            color: #333;
+            height: 100%;
+            border-radius: 20px;
+            padding: 20px;
+            padding-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Syntax Colors (Igual React) */
+        .jsx-tag { color: #e06c75; }
+        .jsx-attr { color: #d19a66; }
+        .jsx-val { color: #98c379; }
+        .jsx-comp { color: #e5c07b; } /* Amarelo para Componentes Nativos */
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="rn-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark border border-rn text-rn mb-2">Mobile Development</span>
+                        <h1 class="display-3 fw-bold">React Native</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Crie apps nativos para Android e iOS usando JavaScript. Aprenda uma vez, escreva em qualquer lugar.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block position-relative">
+                        <i class="fa-solid fa-mobile-screen-button fa-6x text-white opacity-25" style="transform: scale(1.5);"></i>
+                        <i class="fa-brands fa-react fa-3x text-rn position-absolute top-50 start-50 translate-middle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="basics" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-rn-subtle text-rn me-3 rounded-circle">
+                    <i class="fa-solid fa-right-left fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Web vs Native</h2>
+            </div>
+            
+            <div class="alert alert-info-custom mb-4" style="border-left-color: #38bdf8;">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> Não existe HTML no Native! Você deve trocar as tags.
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th class="text-secondary w-50">Se você usava no HTML...</th>
+                                <th class="text-rn fw-bold w-50">Use no React Native...</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&lt;div&gt;</code>, <code>&lt;section&gt;</code></td>
+                                <td><code class="text-rn">&lt;View&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;span&gt;</code></td>
+                                <td><code class="text-rn">&lt;Text&gt;</code> <small class="d-block text-muted">(Todo texto DEVE estar aqui)</small></td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;img&gt;</code></td>
+                                <td><code class="text-rn">&lt;Image&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;button&gt;</code></td>
+                                <td><code class="text-rn">&lt;TouchableOpacity&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;input&gt;</code></td>
+                                <td><code class="text-rn">&lt;TextInput&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="structure" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-rn-subtle text-rn me-3 rounded-circle">
+                    <i class="fa-solid fa-code fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Código & Estilo</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="code-box h-100 m-0 shadow-sm d-flex flex-column">
+                        <div class="code-header"><span class="text-muted small">App.js</span></div>
+<pre class="flex-grow-1"><code><span class="jsx-kw">import</span> { StyleSheet, Text, View } <span class="jsx-kw">from</span> <span class="jsx-val">'react-native'</span>;
+
+<span class="jsx-kw">export default function</span> <span class="jsx-fn">App</span>() {
+  <span class="jsx-kw">return</span> (
+    <span class="jsx-tag">&lt;View</span> <span class="jsx-attr">style</span>={styles.container}<span class="jsx-tag">&gt;</span>
+      <span class="jsx-tag">&lt;Text</span> <span class="jsx-attr">style</span>={styles.titulo}<span class="jsx-tag">&gt;</span>Olá Mobile!<span class="jsx-tag">&lt;/Text&gt;</span>
+      <span class="jsx-tag">&lt;Text&gt;</span>Isso é um app nativo.<span class="jsx-tag">&lt;/Text&gt;</span>
+    <span class="jsx-tag">&lt;/View&gt;</span>
+  );
+}
+
+<span class="text-secondary">// Estilos ficam no JS (StyleSheet)</span>
+<span class="jsx-kw">const</span> styles = StyleSheet.<span class="jsx-fn">create</span>({
+  container: {
+    flex: 1,
+    backgroundColor: <span class="jsx-val">'#f2f2f2'</span>,
+    alignItems: <span class="jsx-val">'center'</span>,
+    justifyContent: <span class="jsx-val">'center'</span>,
+  },
+  titulo: {
+    fontSize: 24,
+    fontWeight: <span class="jsx-val">'bold'</span>,
+    color: <span class="jsx-val">'#38bdf8'</span>,
+    marginBottom: 20
+  }
+});</code></pre>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <h3 style="color: #38bdf8; font-weight: bold; margin-bottom: 20px;">Olá Mobile!</h3>
+                            <p>Isso é um app nativo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="flexbox" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-rn-subtle text-rn me-3 rounded-circle">
+                    <i class="fa-solid fa-layer-group fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Flexbox Mobile</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-tech border-0 p-4">
+                        <h5 class="text-white mb-3">Diferenças Críticas</h5>
+                        <p class="text-gray-300">O React Native usa Flexbox para tudo, mas tem uma pegadinha:</p>
+                        
+                        <div class="row text-center mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border border-secondary rounded bg-dark">
+                                    <h6 class="text-white">Web (Padrão)</h6>
+                                    <p class="text-secondary small mb-0">flex-direction: <strong class="text-white">row</strong></p>
+                                    <div class="d-flex justify-content-center gap-2 mt-2">
+                                        <div style="width:30px; height:30px; background:#555;"></div>
+                                        <div style="width:30px; height:30px; background:#555;"></div>
+                                        <div style="width:30px; height:30px; background:#555;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border border-rn rounded bg-dark position-relative overflow-hidden">
+                                    <h6 class="text-rn">React Native (Padrão)</h6>
+                                    <p class="text-secondary small mb-0">flex-direction: <strong class="text-rn">column</strong></p>
+                                    <div class="d-flex flex-column align-items-center gap-2 mt-2">
+                                        <div style="width:30px; height:30px; background:#38bdf8;"></div>
+                                        <div style="width:30px; height:30px; background:#38bdf8;"></div>
+                                        <div style="width:30px; height:30px; background:#38bdf8;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-muted small mt-3 text-center">
+                            * No celular, itens ficam um <strong>embaixo</strong> do outro por padrão. Se quiser lado a lado, use <code>flexDirection: 'row'</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="expo" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-rn-subtle text-rn me-3 rounded-circle">
+                    <i class="fa-solid fa-qrcode fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Expo (Fácil)</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <p class="text-gray-300">A maneira mais fácil de começar. Você coda no PC e testa no seu celular via QR Code.</p>
+                <div class="code-box m-0">
+                    <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">terminal</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+<pre><code><span class="text-secondary"># Instalar projeto</span>
+npx create-expo-app meu-app
+
+<span class="text-secondary"># Rodar servidor</span>
+cd meu-app
+npx expo start
+
+<span class="text-secondary"># Depois, escaneie o QR Code com o app "Expo Go" no seu celular.</span></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Laranja */
+        .html-hero {
+            background: linear-gradient(135deg, #e34c26 0%, #b33214 100%);
+            border-bottom: 4px solid #f06529;
+            box-shadow: 0 10px 30px rgba(227, 76, 38, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px; /* Compensar Navbar Fixa */
+        }
+        
+        .html-hero::before {
+            content: '< >';
+            position: absolute;
+            right: -20px;
+            bottom: -50px;
+            font-size: 20rem;
+            opacity: 0.1;
+            font-weight: bold;
+            color: white;
+            transform: rotate(-15deg);
+        }
+
+        /* Ajuste para centralizar e dar respiro ao conteúdo */
+        .content-container {
+            max-width: 1000px; /* Largura máxima para leitura confortável */
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="html-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Reference Guide</span>
+                        <h1 class="display-3 fw-bold">HTML5 Master Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Referência completa de tags, atributos e estrutura semântica.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-html5 fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="root" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-orange-subtle text-orange me-3 rounded-circle">
+                    <i class="fa-solid fa-sitemap fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Raiz do Documento</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%" class="text-secondary text-uppercase small">Tag</th>
+                                <th class="text-secondary text-uppercase small">Descrição</th>
+                                <th style="width: 35%" class="text-secondary text-uppercase small">Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="text-orange fw-bold">&lt;html&gt;</code></td>
+                                <td>Elemento raiz. Tudo deve estar aqui dentro.</td>
+                                <td><code>&lt;html lang="pt-br"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-orange fw-bold">&lt;head&gt;</code></td>
+                                <td>Metadados e configurações (não visíveis).</td>
+                                <td><code>&lt;head&gt;...&lt;/head&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-orange fw-bold">&lt;body&gt;</code></td>
+                                <td>Corpo da página (conteúdo visível).</td>
+                                <td><code>&lt;body&gt;&lt;h1&gt;Oi&lt;/h1&gt;&lt;/body&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-orange fw-bold">&lt;meta&gt;</code></td>
+                                <td>Configurações como charset e viewport.</td>
+                                <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-orange fw-bold">&lt;link&gt;</code></td>
+                                <td>Linkar CSS ou ícones externos.</td>
+                                <td><code>&lt;link rel="stylesheet"...&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="sections" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-orange-subtle text-orange me-3 rounded-circle">
+                    <i class="fa-solid fa-layer-group fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Semântica & Estrutura</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr><th class="text-secondary small">Tag</th><th class="text-secondary small">Função</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code class="text-orange fw-bold">&lt;header&gt;</code></td><td>Cabeçalho de uma seção ou página.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;nav&gt;</code></td><td>Links de navegação principal.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;main&gt;</code></td><td>Conteúdo principal (único por página).</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;section&gt;</code></td><td>Uma seção temática de conteúdo.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;article&gt;</code></td><td>Conteúdo independente (post, notícia).</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;aside&gt;</code></td><td>Conteúdo lateral (sidebar, ads).</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;footer&gt;</code></td><td>Rodapé da página.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;div&gt;</code></td><td>Divisão genérica (apenas para CSS).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="text" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-orange-subtle text-orange me-3 rounded-circle">
+                    <i class="fa-solid fa-font fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Texto & Formatação</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Blocos</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;h1&gt;</code> - <code class="text-orange fw-bold">&lt;h6&gt;</code> : Títulos.</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;p&gt;</code> : Parágrafo.</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;hr&gt;</code> : Linha horizontal.</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;blockquote&gt;</code> : Citação.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Inline (Na linha)</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;strong&gt;</code> : <strong>Negrito</strong> (Importante).</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;em&gt;</code> : <em>Itálico</em> (Ênfase).</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;a&gt;</code> : <a href="#" class="text-decoration-none">Link</a>.</li>
+                            <li class="mb-2"><code class="text-orange fw-bold">&lt;span&gt;</code> : Genérico para estilo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-box mt-4 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center code-header">
+                    <span class="text-muted small"><i class="fa-regular fa-file-code me-2"></i>exemplo.html</span>
+                    <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code>&lt;!-- Exemplo de Texto --&gt;
+&lt;h1&gt;Título Principal&lt;/h1&gt;
+&lt;p&gt;
+  Este é um parágrafo com &lt;strong&gt;negrito&lt;/strong&gt; e 
+  um &lt;a href="#"&gt;link&lt;/a&gt;.
+&lt;/p&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="forms" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-orange-subtle text-orange me-3 rounded-circle">
+                    <i class="fa-solid fa-keyboard fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Formulários</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr><th class="text-secondary small">Tag</th><th class="text-secondary small">Descrição</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code class="text-orange fw-bold">&lt;form&gt;</code></td><td>Container do formulário.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;label&gt;</code></td><td>Legenda para o input.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;input&gt;</code></td><td>Entrada de dados (text, email, pass...).</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;textarea&gt;</code></td><td>Texto longo.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;button&gt;</code></td><td>Botão de envio/ação.</td></tr>
+                            <tr><td><code class="text-orange fw-bold">&lt;select&gt;</code></td><td>Menu de opções (Dropdown).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="media" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-orange-subtle text-orange me-3 rounded-circle">
+                    <i class="fa-solid fa-photo-film fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Mídia</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4">
+                <i class="fa-solid fa-circle-exclamation me-3 fa-lg"></i>
+                <div>
+                    Sempre use o atributo <code>alt="..."</code> em imagens para acessibilidade (leitores de tela) e SEO.
+                </div>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <tbody>
+                        <tr>
+                            <td width="20%"><code class="text-orange fw-bold">&lt;img&gt;</code></td>
+                            <td>Imagens. Atributos: <code>src</code> e <code>alt</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-orange fw-bold">&lt;video&gt;</code></td>
+                            <td>Vídeo player. Use <code>controls</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-orange fw-bold">&lt;audio&gt;</code></td>
+                            <td>Áudio player.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-orange fw-bold">&lt;iframe&gt;</code></td>
+                            <td>Embutir conteúdo externo (Youtube, Maps).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

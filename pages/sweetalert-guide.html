@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetAlert2 Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Rosa (SweetAlert Theme) */
+        .sw-hero {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+            border-bottom: 4px solid #ad1457;
+            box-shadow: 0 10px 30px rgba(236, 64, 122, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .sw-hero::before {
+            content: '!';
+            position: absolute;
+            right: 10px;
+            bottom: -50px;
+            font-size: 25rem;
+            opacity: 0.1;
+            font-weight: 900;
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-sw-pink { color: #ec407a; }
+        .bg-sw-subtle { background: rgba(236, 64, 122, 0.15); }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+ <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="sw-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Popups & Modals</span>
+                        <h1 class="display-3 fw-bold">SweetAlert2 Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Substitua o "alert()" padrão do navegador por popups bonitos, responsivos e personalizáveis.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-solid fa-bell fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="setup" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sw-subtle text-sw-pink me-3 rounded-circle">
+                    <i class="fa-solid fa-download fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Instalação</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3">
+                <p class="text-gray-300">Adicione o script no final do <code>&lt;body&gt;</code>.</p>
+                <div class="code-box m-0 shadow-sm">
+                    <div class="code-header d-flex justify-content-between">
+                        <span class="text-muted small">index.html</span>
+                        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+<pre><code>&lt;!-- SweetAlert2 JS --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"&gt;&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="basics" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sw-subtle text-sw-pink me-3 rounded-circle">
+                    <i class="fa-solid fa-play fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Alertas Básicos</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="text-white mb-0">Mensagem Simples</h5>
+                            <button onclick="Swal.fire('Olá mundo!')" class="btn btn-sm btn-outline-light">Testar <i class="fa-solid fa-play ms-1"></i></button>
+                        </div>
+                        <div class="code-box m-0">
+                            <pre><code>Swal.fire('Olá mundo!');</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="text-white mb-0">Título e Texto</h5>
+                            <button onclick="showAlertTitle()" class="btn btn-sm btn-outline-light">Testar <i class="fa-solid fa-play ms-1"></i></button>
+                        </div>
+                        <div class="code-box m-0">
+                            <pre><code>Swal.fire(
+  'Bom trabalho!',
+  'Você clicou no botão.',
+  'success'
+);</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="icons" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sw-subtle text-sw-pink me-3 rounded-circle">
+                    <i class="fa-solid fa-icons fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Ícones Disponíveis</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-4">
+                <p class="text-secondary mb-4">O terceiro argumento define o ícone e a cor do alerta.</p>
+                
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <button onclick="Swal.fire('Sucesso', 'Deu tudo certo', 'success')" class="btn btn-success px-4">
+                        <i class="fa-solid fa-check me-2"></i> 'success'
+                    </button>
+                    
+                    <button onclick="Swal.fire('Erro', 'Algo deu errado', 'error')" class="btn btn-danger px-4">
+                        <i class="fa-solid fa-xmark me-2"></i> 'error'
+                    </button>
+                    
+                    <button onclick="Swal.fire('Aviso', 'Cuidado...', 'warning')" class="btn btn-warning px-4 text-dark">
+                        <i class="fa-solid fa-exclamation me-2"></i> 'warning'
+                    </button>
+                    
+                    <button onclick="Swal.fire('Info', 'Informação útil', 'info')" class="btn btn-info px-4 text-white">
+                        <i class="fa-solid fa-info me-2"></i> 'info'
+                    </button>
+                    
+                    <button onclick="Swal.fire('Dúvida', 'Será?', 'question')" class="btn btn-secondary px-4">
+                        <i class="fa-solid fa-question me-2"></i> 'question'
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="confirm" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-sw-subtle text-sw-pink me-3 rounded-circle">
+                    <i class="fa-solid fa-trash-can fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Caixa de Confirmação</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="code-box m-0 shadow-sm h-100">
+                         <div class="code-header d-flex justify-content-between">
+                            <span class="text-muted small">deletar.js</span>
+                            <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                        </div>
+<pre><code>Swal.fire({
+  title: 'Tem certeza?',
+  text: "Isso não poderá ser desfeito!",
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#3085d6',
+  cancelButtonColor: '#d33',
+  confirmButtonText: 'Sim, deletar!'
+}).then((result) => {
+  if (result.isConfirmed) {
+    Swal.fire('Deletado!', 'Arquivo apagado.', 'success')
+  }
+})</code></pre>
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-3 mt-lg-0 d-flex align-items-center justify-content-center">
+                    <div class="text-center">
+                        <p class="text-gray-300 mb-3">Clique para testar a lógica:</p>
+                        <button onclick="showConfirmDelete()" class="btn btn-lg btn-outline-danger w-100 p-4 rounded-3">
+                            <i class="fa-solid fa-trash-can fa-2x mb-2 d-block"></i>
+                            Simular Deleção
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+        function showAlertTitle() {
+            Swal.fire(
+                'Bom trabalho!',
+                'Você clicou no botão e o alerta funcionou.',
+                'success'
+            )
+        }
+
+        function showConfirmDelete() {
+            Swal.fire({
+                title: 'Tem certeza?',
+                text: "Você não poderá reverter isso!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sim, deletar!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire(
+                        'Deletado!',
+                        'O arquivo foi deletado com sucesso.',
+                        'success'
+                    )
+                }
+            })
+        }
+    </script>
+</body>
+</html>

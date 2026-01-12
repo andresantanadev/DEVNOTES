@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Paleta Dark "Cyberpunk/Dev" */
+    --bg-dark: #0f1115;       /* Fundo principal bem escuro */
+    --bg-card: #181b21;       /* Fundo dos cards */
+    --bg-card-hover: #22262e; /* Fundo dos cards ao passar o mouse */
+    --primary-neon: #0d6efd;  /* Azul neon base */
+    --accent-purple: #bb86fc; /* Roxo da logo */
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding-top: 70px;
+}
+
+/* Navbar com efeito de vidro (Glassmorphism) */
+.bg-glass {
+    background: rgba(15, 17, 21, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand img {
+    filter: drop-shadow(0 0 5px rgba(187, 134, 252, 0.5)); /* Brilho na logo */
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    background: radial-gradient(circle at top right, rgba(13, 110, 253, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(187, 134, 252, 0.1), transparent 40%);
+    position: relative;
+    overflow: hidden;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-glow {
+    text-shadow: 0 0 20px rgba(79, 172, 254, 0.4);
+}
+
+.shadow-neon {
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.5);
+    transition: all 0.3s ease;
+}
+.shadow-neon:hover {
+    box-shadow: 0 0 25px rgba(13, 110, 253, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Cards de Tecnologia */
+.card-tech {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-tech:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Ícones coloridos nos cards */
+.icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cores específicas para tecnologias */
+.bg-orange-subtle { background: rgba(255, 87, 34, 0.1); }
+.text-orange { color: #ff5722; }
+
+.bg-blue-subtle { background: rgba(33, 150, 243, 0.1); }
+.text-blue { color: #2196f3; }
+
+.bg-yellow-subtle { background: rgba(255, 193, 7, 0.1); }
+.text-yellow { color: #ffc107; }
+
+.bg-purple-subtle { background: rgba(121, 82, 179, 0.1); }
+.text-purple { color: #7952b3; }
+
+.bg-pink-subtle { background: rgba(233, 30, 99, 0.1); }
+.text-pink { color: #e91e63; }
+
+.bg-gray-subtle { background: rgba(255, 255, 255, 0.1); }
+
+/* Scrollbar Personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Footer */
+.bg-darker {
+    background-color: #050505;
+}
+
+
+/*HTML*/
+
+/* --- ESTILOS PARA PÁGINAS INTERNAS (DOCS) --- */
+
+/* Sidebar Fixa */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.bg-glass-sidebar {
+    background-color: rgba(15, 17, 21, 0.95);
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #a0a0a0;
+    padding: 10px 20px;
+    transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: var(--primary-neon);
+    background: rgba(13, 110, 253, 0.05);
+    border-right: 3px solid var(--primary-neon);
+}
+
+/* Caixa de Código (Code Box) */
+.code-box {
+    background-color: #1e1e1e; /* Cor parecida com VS Code */
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.code-header {
+    background-color: #252526;
+    padding: 8px 15px;
+    border-bottom: 1px solid #333;
+}
+
+.code-box pre {
+    margin: 0;
+    padding: 15px;
+    color: #d4d4d4;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto; /* Scroll horizontal se o código for longo */
+}
+
+/* Custom Alert */
+.alert-info-custom {
+    background-color: rgba(13, 202, 240, 0.1);
+    border: 1px solid rgba(13, 202, 240, 0.3);
+    color: #0dcaf0;
+}

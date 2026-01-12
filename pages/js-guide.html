@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Amarela (JS Theme) */
+        /* Usando um tom mais dourado/âmbar para o texto branco ficar legível */
+        .js-hero {
+            background: linear-gradient(135deg, #f0c14b 0%, #c49b07 100%);
+            border-bottom: 4px solid #b89205;
+            box-shadow: 0 10px 30px rgba(240, 193, 75, 0.2);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .js-hero h1, .js-hero p, .js-hero span {
+            color: #212529 !important; /* Texto escuro no fundo amarelo para contraste */
+        }
+        
+        /* Fundo decorativo */
+        .js-hero::before {
+            content: '( )';
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            font-size: 20rem;
+            opacity: 0.1;
+            font-weight: bold;
+            color: #000;
+            transform: rotate(-15deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas do JS para esta página */
+        .text-js-yellow { color: #ffcd39; } /* Amarelo Bootstrap */
+        .bg-js-subtle { background: rgba(255, 205, 57, 0.15); }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="js-hero py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-dark border-opacity-25 mb-2 text-dark">Logic & Interactivity</span>
+                        <h1 class="display-3 fw-bold">JavaScript Master Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px; font-weight: 500;">
+                            A linguagem de programação da Web. Manipulação de DOM, Eventos, ES6+ e lógica assíncrona.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-js fa-6x text-dark opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="variables" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-js-subtle text-js-yellow me-3 rounded-circle">
+                    <i class="fa-solid fa-box-archive fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Variáveis (ES6+)</h2>
+            </div>
+            
+            <div class="card card-tech border-0 p-3 mb-3">
+                <p class="text-secondary mb-3">Não usamos mais <code>var</code>. Use as formas modernas:</p>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%" class="text-secondary small">Tipo</th>
+                                <th class="text-secondary small">Descrição</th>
+                                <th style="width: 40%" class="text-secondary small">Exemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="text-js-yellow fw-bold">const</code></td>
+                                <td>Valor constante. Não pode ser reatribuído. (Use por padrão).</td>
+                                <td><code>const pi = 3.14;</code></td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-js-yellow fw-bold">let</code></td>
+                                <td>Valor mutável. Pode mudar depois.</td>
+                                <td><code>let contador = 0;</code></td>
+                            </tr>
+                             <tr>
+                                <td><code class="text-muted fw-bold">var</code></td>
+                                <td class="text-muted">Antigo. Evite usar (Escopo global confuso).</td>
+                                <td><code>var nome = "Antigo";</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="functions" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-js-subtle text-js-yellow me-3 rounded-circle">
+                    <i class="fa-solid fa-code fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Funções</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Tradicional</h5>
+                         <div class="code-box m-0">
+                            <pre><code>function somar(a, b) {
+    return a + b;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Arrow Function (Moderna)</h5>
+                         <div class="code-box m-0">
+                            <pre><code>const somar = (a, b) => {
+    return a + b;
+}
+// Ou: const somar = (a,b) => a+b;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dom" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-js-subtle text-js-yellow me-3 rounded-circle">
+                    <i class="fa-solid fa-computer-mouse fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Manipulação de DOM</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4">
+                <i class="fa-solid fa-lightbulb me-3 fa-lg"></i>
+                <div>
+                    DOM (Document Object Model) é a árvore de elementos da sua página HTML que o JS pode alterar.
+                </div>
+            </div>
+
+            <div class="card card-tech border-0 p-3 mb-4">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <thead>
+                        <tr><th class="text-secondary small">Comando</th><th class="text-secondary small">O que faz</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="text-js-yellow">document.querySelector('.classe')</code></td>
+                            <td>Seleciona o <strong>primeiro</strong> elemento que encontrar.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-js-yellow">document.getElementById('id')</code></td>
+                            <td>Seleciona um elemento pelo <strong>ID</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-js-yellow">elemento.innerHTML = 'Texto'</code></td>
+                            <td>Muda o HTML interno do elemento.</td>
+                        </tr>
+                        <tr>
+                            <td><code class="text-js-yellow">elemento.style.color = 'red'</code></td>
+                            <td>Muda o CSS do elemento via JS.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="code-box shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center code-header">
+                    <span class="text-muted small"><i class="fa-brands fa-js me-2"></i>script.js</span>
+                    <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+<pre><code>// Seleciona o botão
+const botao = document.querySelector('.meu-botao');
+
+// Adiciona um evento de clique
+botao.addEventListener('click', () => {
+    alert("Você clicou no botão!");
+    botao.style.backgroundColor = "green";
+});</code></pre>
+            </div>
+        </section>
+
+        <section id="console" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-js-subtle text-js-yellow me-3 rounded-circle">
+                    <i class="fa-solid fa-terminal fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Debug (Console)</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <p class="text-gray-300">Use o <code>console</code> para testar códigos e encontrar erros sem que o usuário veja.</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><code class="text-js-yellow">console.log("Oi")</code> : Mensagem padrão.</li>
+                    <li class="mb-2"><code class="text-danger">console.error("Erro")</code> : Mensagem de erro vermelha.</li>
+                    <li class="mb-2"><code class="text-warning">console.warn("Aviso")</code> : Aviso amarelo.</li>
+                    <li class="mb-2"><code class="text-info">console.table(array)</code> : Mostra dados em tabela (Muito útil!).</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

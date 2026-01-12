@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Docs | Dev Notes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .py-hero {
+            background: linear-gradient(135deg, #306998 0%, #4B8BBE 60%, #FFD43B 100%);
+            border-bottom: 4px solid #FFD43B;
+            box-shadow: 0 10px 30px rgba(48, 105, 152, 0.3);
+            position: relative; overflow: hidden; padding-top: 80px;
+        }
+        .py-hero::before {
+            content: '\f3e2'; font-family: "Font Awesome 6 Brands";
+            position: absolute; right: -20px; bottom: -40px;
+            font-size: 20rem; opacity: 0.15; color: white; transform: rotate(-10deg);
+        }
+        .text-py { color: #FFD43B; }
+        .bg-py-subtle { background: rgba(48, 105, 152, 0.2); }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10">
+                    <span class="badge bg-dark border border-warning text-warning mb-2">Data & Backend</span>
+                    <h1 class="display-3 fw-bold">Python Guide</h1>
+                    <p class="lead opacity-75">Simples, legível e poderoso. A linguagem da IA e do Backend.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5" style="max-width: 1000px;">
+        
+        <section class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-py-subtle text-white me-3 rounded-circle"><i class="fa-solid fa-align-left fa-lg"></i></span>
+                <h2 class="text-white fw-bold mb-0">A Regra de Ouro</h2>
+            </div>
+            <div class="alert alert-warning d-flex align-items-center">
+                <i class="fa-solid fa-triangle-exclamation me-3 fa-2x"></i>
+                <div>
+                    Em Python, <strong>não usamos chaves {}</strong>. A indentação (espaços) define os blocos de código. Se errar o espaço, o código quebra.
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2">Listas e Dicionários</h5>
+                        <div class="code-box m-0 mt-3">
+<pre><code><span class="text-secondary"># Lista (Array)</span>
+frutas = ["Maçã", "Banana"]
+
+<span class="text-secondary"># Dicionário (Objeto)</span>
+pessoa = {
+    "nome": "Ana",
+    "idade": 25
+}
+
+print(pessoa["nome"])</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2">Funções e Loops</h5>
+                        <div class="code-box m-0 mt-3">
+<pre><code>def saudacao(nome):
+    return f"Olá, {nome}!"
+
+for item in frutas:
+    print(item)
+
+if True:
+    print("Isso roda")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h5 class="text-white mb-3">Ambiente Virtual (VENV)</h5>
+            <p class="text-gray-300 small">Sempre crie um ambiente isolado para não misturar bibliotecas.</p>
+             <div class="code-box m-0 shadow-sm">
+<pre><code><span class="text-secondary"># Criar ambiente</span>
+python -m venv venv
+
+<span class="text-secondary"># Ativar (Windows)</span>
+venv\Scripts\activate
+
+<span class="text-secondary"># Instalar pacotes</span>
+pip install flask</code></pre>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

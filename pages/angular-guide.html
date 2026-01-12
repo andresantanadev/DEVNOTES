@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angular Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Angular (Red Theme) */
+        .ang-hero {
+            background: linear-gradient(135deg, #dd0031 0%, #c3002f 100%);
+            border-bottom: 4px solid #a60028;
+            box-shadow: 0 10px 30px rgba(221, 0, 49, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Escudo Angular decorativo */
+        .ang-hero::before {
+            content: '\f420'; /* Icone Angular FontAwesome */
+            font-family: "Font Awesome 6 Brands";
+            position: absolute;
+            right: -20px;
+            bottom: -50px;
+            font-size: 20rem;
+            opacity: 0.15;
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-ang-red { color: #dd0031; }
+        .bg-ang-subtle { background: rgba(221, 0, 49, 0.15); }
+
+        /* TypeScript Code Style */
+        .ts-keyword { color: #c678dd; } /* Roxo para import/class */
+        .ts-decorator { color: #e5c07b; } /* Amarelo para @Component */
+        .ts-string { color: #98c379; }   /* Verde para strings */
+        
+        /* Terminal Style (Reaproveitado do Git mas com borda vermelha suave) */
+        .terminal-window {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            border: 1px solid #333;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .terminal-header {
+            background-color: #2d2d2d;
+            padding: 8px 15px;
+            display: flex; align-items: center;
+        }
+        .terminal-dots { display: flex; gap: 6px; margin-right: 15px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+        .terminal-body { padding: 15px; color: #ccc; font-family: monospace; }
+        .cmd-prompt { color: #dd0031; margin-right: 5px; }
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="ang-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">TypeScript Framework</span>
+                        <h1 class="display-3 fw-bold">Angular Guide</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Framework completo para SPAs. Componentes, Injeção de Dependência e Roteamento robusto.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-angular fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="cli" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-ang-subtle text-ang-red me-3 rounded-circle">
+                    <i class="fa-solid fa-terminal fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Angular CLI</h2>
+            </div>
+            
+            <p class="text-gray-300 mb-3">O Angular depende muito da linha de comando para criar arquivos automaticamente.</p>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+                </div>
+                <div class="terminal-body">
+                    <div><span class="cmd-prompt">></span>npm install -g @angular/cli</div>
+                    <div class="text-muted small mb-2">// Instala a ferramenta globalmente</div>
+
+                    <div><span class="cmd-prompt">></span>ng new meu-projeto</div>
+                    <div class="text-muted small mb-2">// Cria um projeto novo completo</div>
+
+                    <div><span class="cmd-prompt">></span>ng serve</div>
+                    <div class="text-muted small mb-2">// Roda o servidor local (http://localhost:4200)</div>
+                    
+                    <div><span class="cmd-prompt">></span>ng generate component home</div>
+                    <div class="text-muted small">// Cria os 4 arquivos de um componente (html, css, ts, spec)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="component" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-ang-subtle text-ang-red me-3 rounded-circle">
+                    <i class="fa-solid fa-cubes fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Anatomia do Componente</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="card card-tech border-0 h-100 p-4">
+                        <h5 class="text-white mb-3">Arquivos Gerados</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <strong class="text-ang-red">.ts</strong> (Lógica)<br>
+                                <small class="text-muted">Onde fica o código TypeScript e variáveis.</small>
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-warning">.html</strong> (Template)<br>
+                                <small class="text-muted">O visual do componente.</small>
+                            </li>
+                            <li class="mb-3">
+                                <strong class="text-info">.css</strong> (Estilo)<br>
+                                <small class="text-muted">Estilo que aplica SÓ para este componente.</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="code-box h-100 m-0 shadow-sm">
+                        <div class="code-header"><span class="text-muted small">home.component.ts</span></div>
+<pre><code><span class="ts-keyword">import</span> { Component } <span class="ts-keyword">from</span> <span class="ts-string">'@angular/core'</span>;
+
+<span class="ts-decorator">@Component</span>({
+  selector: <span class="ts-string">'app-home'</span>,
+  templateUrl: <span class="ts-string">'./home.component.html'</span>,
+  styleUrls: [<span class="ts-string">'./home.component.css'</span>]
+})
+<span class="ts-keyword">export class</span> HomeComponent {
+  titulo = <span class="ts-string">'Bem vindo ao Angular!'</span>;
+  contador = 0;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="binding" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-ang-subtle text-ang-red me-3 rounded-circle">
+                    <i class="fa-solid fa-link fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Data Binding (Conexão)</h2>
+            </div>
+
+            <div class="alert alert-info-custom d-flex align-items-center mb-4">
+                <i class="fa-solid fa-bolt me-3 fa-lg"></i>
+                <div>
+                    Como conectar o código (TS) com a tela (HTML). Memorize estes 4 tipos!
+                </div>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th class="text-secondary small">Nome</th>
+                                <th class="text-secondary small">Sintaxe</th>
+                                <th class="text-secondary small">Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-white fw-bold">Interpolação</td>
+                                <td><code class="text-ang-red">{{ variavel }}</code></td>
+                                <td>Exibe texto do TS no HTML.</td>
+                            </tr>
+                            <tr>
+                                <td class="text-white fw-bold">Property Binding</td>
+                                <td><code class="text-ang-red">[src]="imgUrl"</code></td>
+                                <td>Muda atributos da tag (ex: imagem, disabled).</td>
+                            </tr>
+                            <tr>
+                                <td class="text-white fw-bold">Event Binding</td>
+                                <td><code class="text-ang-red">(click)="salvar()"</code></td>
+                                <td>Chama uma função quando ocorre um evento.</td>
+                            </tr>
+                            <tr>
+                                <td class="text-white fw-bold">Two-Way</td>
+                                <td><code class="text-ang-red">[(ngModel)]="nome"</code></td>
+                                <td>Sincronia total (Input digita <-> Variável muda).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="directives" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-ang-subtle text-ang-red me-3 rounded-circle">
+                    <i class="fa-solid fa-code-branch fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Controle de Fluxo (Novo)</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Condicional (@if)</h5>
+                        <p class="small text-secondary">Substituto moderno do antigo <code>*ngIf</code>.</p>
+                        <div class="code-box m-0">
+<pre><code>@if (isLogado) {
+  &lt;p&gt;Bem vindo, User!&lt;/p&gt;
+} @else {
+  &lt;button&gt;Login&lt;/button&gt;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Repetição (@for)</h5>
+                        <p class="small text-secondary">Substituto moderno do antigo <code>*ngFor</code>.</p>
+                        <div class="code-box m-0">
+<pre><code>&lt;ul&gt;
+  @for (item of lista; track item.id) {
+    &lt;li&gt;{{ item.nome }}&lt;/li&gt;
+  }
+&lt;/ul&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

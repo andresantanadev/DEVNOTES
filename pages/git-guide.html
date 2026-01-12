@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub Docs | Dev Notes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section Git (Red Theme) */
+        .git-hero {
+            background: linear-gradient(135deg, #f05032 0%, #bd2c00 100%);
+            border-bottom: 4px solid #a32400;
+            box-shadow: 0 10px 30px rgba(240, 80, 50, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* Fundo decorativo (Branch) */
+        .git-hero::before {
+            content: '\f126'; /* Icone de Branch do FontAwesome */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -20px;
+            bottom: -50px;
+            font-size: 20rem;
+            opacity: 0.15;
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Cores Específicas */
+        .text-git { color: #f05032; }
+        .bg-git-subtle { background: rgba(240, 80, 50, 0.15); }
+
+        /* Estilo Terminal para os Códigos */
+        .terminal-window {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            border: 1px solid #333;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            background-color: #2d2d2d;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 15px;
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        .terminal-title {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .terminal-body {
+            padding: 15px;
+            color: #27c93f; /* Verde Hacker */
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+        
+        .cmd-comment { color: #6c757d; display: block; margin-top: 5px; font-style: italic;}
+        .cmd-prompt { color: #f05032; user-select: none; margin-right: 5px; } /* $ prompt */
+    </style>
+</head>
+<body class="bg-custom-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../img/logo.png" alt="Dev Notes Logo" height="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Docs</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Essenciais</h6></li>
+                            <li><a class="dropdown-item" href="pages/html-guide.html"><i class="fa-brands fa-html5 me-2 w-20"></i>HTML5</a></li>
+                            <li><a class="dropdown-item" href="pages/css-guide.html"><i class="fa-brands fa-css3-alt me-2 w-20"></i>CSS3</a></li>
+                            <li><a class="dropdown-item" href="pages/js-guide.html"><i class="fa-brands fa-js me-2 w-20"></i>JavaScript</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Frameworks JS</h6></li>
+                            <li><a class="dropdown-item" href="pages/react-guide.html"><i class="fa-brands fa-react me-2 w-20"></i>React & Native</a></li>
+                            <li><a class="dropdown-item" href="pages/vue-guide.html"><i class="fa-brands fa-vuejs me-2 w-20"></i>Vue.js</a></li>
+                            <li><a class="dropdown-item" href="pages/angular-guide.html"><i class="fa-brands fa-angular me-2 w-20"></i>Angular</a></li>
+                            <li><a class="dropdown-item" href="pages/nextjs-guide.html"><i class="fa-solid fa-n me-2 w-20"></i>Next.js</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">Backend & Dados</h6></li>
+                            <li><a class="dropdown-item" href="pages/node-guide.html"><i class="fa-brands fa-node me-2 w-20"></i>Node.js</a></li>
+                            <li><a class="dropdown-item" href="pages/python-guide.html"><i class="fa-brands fa-python me-2 w-20"></i>Python</a></li>
+                            <li><a class="dropdown-item" href="pages/php-guide.html"><i class="fa-brands fa-php me-2 w-20"></i>PHP & Laravel</a></li>
+                            <li><a class="dropdown-item" href="pages/sql-guide.html"><i class="fa-solid fa-database me-2 w-20"></i>SQL</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">DevOps & Tools</h6></li>
+                            <li><a class="dropdown-item" href="pages/docker-guide.html"><i class="fa-brands fa-docker me-2 w-20"></i>Docker</a></li>
+                            <li><a class="dropdown-item" href="pages/git-guide.html"><i class="fa-brands fa-git-alt me-2 w-20"></i>Git</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2 px-3 btn-sm-custom" href="https://github.com/" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="git-hero text-white py-5">
+        <div class="container py-4 position-relative z-1">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10 text-center text-lg-start d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="badge bg-dark bg-opacity-25 border border-light border-opacity-25 mb-2">Version Control</span>
+                        <h1 class="display-3 fw-bold">Git & GitHub</h1>
+                        <p class="lead opacity-75 mb-0" style="max-width: 600px;">
+                            Controle de versão distribuído. Salve seu histórico, trabalhe em equipe e nunca mais perca código.
+                        </p>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <i class="fa-brands fa-git-alt fa-6x text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5 content-container">
+        
+        <section id="config" class="mb-5 fade-in">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-git-subtle text-git me-3 rounded-circle">
+                    <i class="fa-solid fa-gear fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Configuração Inicial</h2>
+            </div>
+            
+            <p class="text-gray-300 mb-3">Antes de começar, diga ao Git quem é você. (Faça isso só uma vez).</p>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-yellow"></div>
+                        <div class="dot dot-green"></div>
+                    </div>
+                    <div class="terminal-title">bash</div>
+                </div>
+                <div class="terminal-body">
+                    <div><span class="cmd-prompt">$</span>git config --global user.name "Seu Nome"</div>
+                    <div><span class="cmd-prompt">$</span>git config --global user.email "seu@email.com"</div>
+                    <span class="cmd-comment"># Define quem está fazendo as alterações</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="mb-5">
+             <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-git-subtle text-git me-3 rounded-circle">
+                    <i class="fa-solid fa-arrows-rotate fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Fluxo Diário</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card card-tech border-0 h-100 p-3">
+                        <h5 class="text-white mb-3">Os 4 passos sagrados</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3 d-flex">
+                                <span class="badge bg-secondary me-2">1</span>
+                                <div><strong class="text-git">git init</strong><br><small class="text-muted">Inicia o git na pasta.</small></div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <span class="badge bg-secondary me-2">2</span>
+                                <div><strong class="text-git">git add .</strong><br><small class="text-muted">Prepara os arquivos (Stage).</small></div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <span class="badge bg-secondary me-2">3</span>
+                                <div><strong class="text-git">git commit -m "msg"</strong><br><small class="text-muted">Salva a versão (Tira a foto).</small></div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <span class="badge bg-secondary me-2">4</span>
+                                <div><strong class="text-git">git push</strong><br><small class="text-muted">Envia para o GitHub.</small></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="terminal-window h-100 mb-0">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <div class="dot dot-red"></div>
+                                <div class="dot dot-yellow"></div>
+                                <div class="dot dot-green"></div>
+                            </div>
+                            <div class="terminal-title">terminal</div>
+                        </div>
+                        <div class="terminal-body">
+                            <div><span class="cmd-prompt">$</span>git add .</div>
+                            <span class="cmd-comment mb-2"># Adiciona tudo o que mudou</span>
+                            
+                            <div><span class="cmd-prompt">$</span>git commit -m "Finalizando a Home"</div>
+                            <span class="cmd-comment mb-2"># Salva com uma mensagem explicativa</span>
+                            
+                            <div><span class="cmd-prompt">$</span>git push origin main</div>
+                            <span class="cmd-comment"># Envia para a nuvem (GitHub)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="github" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-git-subtle text-git me-3 rounded-circle">
+                    <i class="fa-brands fa-github fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Conectando ao GitHub</h2>
+            </div>
+
+            <div class="alert alert-info-custom mb-4">
+                <i class="fa-solid fa-cloud-arrow-up me-2"></i> Para conectar seu computador ao site do GitHub.
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+                    <div class="terminal-title">bash</div>
+                </div>
+                <div class="terminal-body">
+                    <span class="cmd-comment"># Adicionar o repositório remoto (link que o GitHub te dá)</span>
+                    <div><span class="cmd-prompt">$</span>git remote add origin https://github.com/usuario/projeto.git</div>
+                    <br>
+                    <span class="cmd-comment"># Verificar se conectou</span>
+                    <div><span class="cmd-prompt">$</span>git remote -v</div>
+                    <br>
+                    <span class="cmd-comment"># Primeiro envio (Setar a branch principal)</span>
+                    <div><span class="cmd-prompt">$</span>git push -u origin main</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="help" class="mb-5">
+            <div class="d-flex align-items-center mb-4">
+                <span class="icon-box bg-git-subtle text-git me-3 rounded-circle">
+                    <i class="fa-solid fa-life-ring fa-lg"></i>
+                </span>
+                <h2 class="text-white fw-bold mb-0">Comandos de Emergência</h2>
+            </div>
+
+            <div class="card card-tech border-0 p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr><th class="text-secondary small">Comando</th><th class="text-secondary small">Para que serve</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="text-git">git status</code></td>
+                                <td>O mais importante! Mostra o que foi alterado.</td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-git">git log</code></td>
+                                <td>Mostra o histórico de commits (Quem fez o quê).</td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-git">git checkout .</code></td>
+                                <td><span class="badge bg-danger">Cuidado</span> Desfaz alterações não salvas (reseta arquivos).</td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-git">git pull</code></td>
+                                <td>Baixa as atualizações do GitHub para seu PC.</td>
+                            </tr>
+                            <tr>
+                                <td><code class="text-git">git branch</code></td>
+                                <td>Lista suas ramificações (versões paralelas).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-4">
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fa-solid fa-arrow-up me-2"></i> Voltar ao Topo
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
